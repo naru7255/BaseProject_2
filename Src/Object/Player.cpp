@@ -1,5 +1,6 @@
 #include "../Application.h"
 #include "../Utility/AsoUtility.h"
+#include "../Utility/MatrixUtility.h"
 #include "../Manager/InputManager.h"
 #include "../Manager/SceneManager.h"
 #include "../Manager/Camera.h"
@@ -17,23 +18,27 @@ Player::~Player(void)
 void Player::Init(void)
 {
 
-	// ���f���̃��[�h
+	// モデルのロード
 	modelId_ = MV1LoadModel(
 		(Application::PATH_MODEL + "Player/Player.mv1").c_str());
 
-	// ���f���̑傫��
+	// モデルの大きさ
 	scales_ = SCALES;
 	MV1SetScale(modelId_, scales_);
 
-	// ���f���̊p�x
+	// モデルの角度
 	angles_ = { 0.0f, 0.0f, 0.0f };
-	MV1SetRotationXYZ(modelId_, angles_);
+	localAngles_ = { 0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f };
 
-	// ���f���̍��W
+	// 回転行列の合成(子, 親と指定すると親⇒子の順に適用される)
+	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
+	MV1SetRotationMatrix(modelId_, mat);
+
+	// モデルの座標
 	pos_ = DEFAULT_POS;
 	MV1SetPosition(modelId_, pos_);
 
-	// ���f���A�j���[�V��������̏�����
+	// モデルアニメーション制御の初期化
 	animationController_ = new AnimationController(modelId_);
 
 }
@@ -41,27 +46,31 @@ void Player::Init(void)
 void Player::Update(void)
 {
 
-	// �ړ�����
+	// 移動処理
 	ProcessMove();
 
-	// �A�j���[�V�����̍X�V
+	// 回転行列の合成(子, 親と指定すると親⇒子の順に適用される)
+	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
+	MV1SetRotationMatrix(modelId_, mat);
+
+	// アニメーションの更新
 	animationController_->Update();
 
 }
 
 void Player::Draw(void)
 {
-	// ���f���̕`��
+	// モデルの描画
 	MV1DrawModel(modelId_);
 }
 
 void Player::Release(void)
 {
 
-	// ���f���̃��������
+	// モデルのメモリ解放
 	MV1DeleteModel(modelId_);
 
-	// �A�j���[�V�����R���g���[���̉��
+	// アニメーションコントローラの解放
 	animationController_->Release();
 	delete animationController_;
 
@@ -79,7 +88,7 @@ void Player::SetPos(VECTOR pos)
 
 void Player::CollisionStage(VECTOR pos)
 {
-	// �Փ˔���Ɏw����W�ɉ����߂�
+	// 衝突判定に指定座標に押し戻す
 	pos_ = pos;
 	jumpPow_ = 0.0f;
 }
@@ -89,7 +98,7 @@ void Player::ProcessMove(void)
 
 	InputManager& ins = InputManager::GetInstance();
 
-	// �ړ����������߂�
+	// 移動方向を決める
 	VECTOR moveDir = AsoUtility::VECTOR_ZERO;
 	if (ins.IsNew(KEY_INPUT_W)) { moveDir = AsoUtility::DIR_F; }
 	if (ins.IsNew(KEY_INPUT_S)) { moveDir = AsoUtility::DIR_B; }
@@ -98,28 +107,28 @@ void Player::ProcessMove(void)
 
 	if (AsoUtility::EqualsVZero(moveDir))
 	{
-		// �ړ����Ȃ���IDLE
+		// 移動しないはIDLE
 	}
 	else
 	{
 		
-		// �ړ��ʂ��v�Z����(�����~�X�s�[�h)
+		// 移動量を計算する(方向×スピード)
 		VECTOR movePow = VScale(moveDir, SPEED_MOVE);
 		
-		// �ړ�����(���W�{�ړ���)
+		// 移動処理(座標＋移動量)
 		pos_ = VAdd(pos_, movePow);
 		
-		// ���f���ɍ��W��ݒ肷��
+		// モデルに座標を設定する
 		MV1SetPosition(modelId_, pos_);
 
-		// ���f�����ړ�������Y����]�����邽�߁A
-		// ��������p�x(���W�A��)�ɕϊ�����
+		// モデルを移動方向にY軸回転させるため、
+		// 方向から角度(ラジアン)に変換する
 		angles_.y = atan2f(moveDir.x, moveDir.z);
 
-		// ���f���ɉ�]��ݒ肷��
-		MV1SetRotationXYZ(modelId_, angles_);
+		// モデルに回転を設定する
+		//MV1SetRotationXYZ(modelId_, angles_);
 
-		// �ړ������WALK
+		// 移動するはWALK
 
 	}
 

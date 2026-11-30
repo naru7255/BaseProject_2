@@ -7,66 +7,69 @@ class Player
 
 public:
 
-	// ���f���̑傫��
+	// モデルの大きさ
 	static constexpr VECTOR SCALES = { 1.0f, 1.0f, 1.0f };
 
-	// �����ʒu
+	// 初期位置
 	static constexpr VECTOR DEFAULT_POS = { 0.0f, 10.0f, 0.0f };
 
-	// �ړ��X�s�[�h
+	// 移動スピード
 	static constexpr float SPEED_MOVE = 10.0f;
 
-	// �n�ʏՓ˗p�����̒���
+	// 地面衝突用線分の長さ
 	static constexpr float COLLISION_LEN = 10.0f;
 
-	// �R���X�g���N�^
+	// コンストラクタ
 	Player(void);
 
-	// �f�X�g���N�^
+	// デストラクタ
 	~Player(void);
 
-	// ������
+	// 初期化
 	void Init(void);
 
-	// �X�V
+	// 更新
 	void Update(void);
 
-	// �`��
+	// 描画
 	void Draw(void);
 
-	// ���
+	// 解放
 	void Release(void);
 
-	// ���W�̎擾
+	// 座標の取得
 	VECTOR GetPos(void);
 
-	// ���W�̐ݒ�
+	// 座標の設定
 	void SetPos(VECTOR pos);
 
-	// �Փ˔���Ɏw����W�ɉ����߂�
+	// 衝突判定に指定座標に押し戻す
 	void CollisionStage(VECTOR pos);
 
 private:
 
-	// �A�j���[�V��������
+	// アニメーション制御
 	AnimationController* animationController_;
 
-	// ���f���̃n���h��ID
+	// モデルのハンドルID
 	int modelId_;
 
-	// �傫��
+	// 大きさ
 	VECTOR scales_;
 
-	// �p�x
+	// 角度
 	VECTOR angles_;
 
-	// ���W
+	// ローカル角度
+	VECTOR localAngles_;
+
+	// 座標
 	VECTOR pos_;
 
-	// �W�����v��
+	// ジャンプ力
 	float jumpPow_;
 
-	// �ړ�����
+	// 移動処理
 	void ProcessMove(void);
 
 };
