@@ -24,8 +24,8 @@ InputManager& InputManager::GetInstance(void)
 void InputManager::Init(void)
 {
 
-	// ã‚²ãƒ¼ãƒ ã§ä½¿ç”¨ã—ãŸã„ã‚­ãƒ¼ã‚’ã€
-	// äº‹å‰ã«ã“ã“ã§ç™»éŒ²ã—ã¦ãŠã„ã¦ãã ã•ã„
+	// ƒQ[ƒ€‚Åg—p‚µ‚½‚¢ƒL[‚ğA
+	// –‘O‚É‚±‚±‚Å“o˜^‚µ‚Ä‚¨‚¢‚Ä‚­‚¾‚³‚¢
 	InputManager::GetInstance().Add(KEY_INPUT_SPACE);
 	InputManager::GetInstance().Add(KEY_INPUT_N);
 	InputManager::GetInstance().Add(KEY_INPUT_Z);
@@ -43,7 +43,7 @@ void InputManager::Init(void)
 
 	InputManager::MouseInfo info;
 
-	// å·¦ã‚¯ãƒªãƒƒã‚¯
+	// ¶ƒNƒŠƒbƒN
 	info = InputManager::MouseInfo();
 	info.key = MOUSE_INPUT_LEFT;
 	info.keyOld = false;
@@ -52,7 +52,7 @@ void InputManager::Init(void)
 	info.keyTrgUp = false;
 	mouseInfos_.emplace(info.key, info);
 
-	// å³ã‚¯ãƒªãƒƒã‚¯
+	// ‰EƒNƒŠƒbƒN
 	info = InputManager::MouseInfo();
 	info.key = MOUSE_INPUT_RIGHT;
 	info.keyOld = false;
@@ -66,7 +66,7 @@ void InputManager::Init(void)
 void InputManager::Update(void)
 {
 
-	// ã‚­ãƒ¼ãƒœãƒ¼ãƒ‰æ¤œçŸ¥
+	// ƒL[ƒ{[ƒhŒŸ’m
 	for (auto& p : keyInfos_)
 	{
 		p.second.keyOld = p.second.keyNew;
@@ -75,7 +75,7 @@ void InputManager::Update(void)
 		p.second.keyTrgUp = !p.second.keyNew && p.second.keyOld;
 	}
 
-	// ãƒã‚¦ã‚¹æ¤œçŸ¥
+	// ƒ}ƒEƒXŒŸ’m
 	mouseInput_ = GetMouseInput();
 	GetMousePoint(&mousePos_.x, &mousePos_.y);
 
@@ -87,7 +87,7 @@ void InputManager::Update(void)
 		p.second.keyTrgUp = !p.second.keyNew && p.second.keyOld;
 	}
 
-	// ãƒ‘ãƒƒãƒ‰æƒ…å ±
+	// ƒpƒbƒhî•ñ
 	SetJPadInState(JOYPAD_NO::KEY_PAD1);
 	SetJPadInState(JOYPAD_NO::PAD1);
 	SetJPadInState(JOYPAD_NO::PAD2);
@@ -99,11 +99,11 @@ void InputManager::Update(void)
 void InputManager::Destroy(void)
 {
 
-	// ã‚­ãƒ¼æƒ…å ±ã®ã‚¯ãƒªã‚¢
+	// ƒL[î•ñ‚ÌƒNƒŠƒA
 	keyInfos_.clear();
 	mouseInfos_.clear();
 
-	// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®ãƒ¡ãƒ¢ãƒªè§£æ”¾
+	// ƒCƒ“ƒXƒ^ƒ“ƒX‚Ìƒƒ‚ƒŠ‰ğ•ú
 	delete instance_;
 
 }
@@ -205,14 +205,14 @@ InputManager::JOYPAD_TYPE InputManager::GetJPadType(JOYPAD_NO no) const
 
 DINPUT_JOYSTATE InputManager::GetJPadDInputState(JOYPAD_NO no)
 {
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©æƒ…å ±
+	// ƒRƒ“ƒgƒ[ƒ‰î•ñ
 	GetJoypadDirectInputState(static_cast<int>(no), &joyDInState_);
 	return joyDInState_;
 }
 
 XINPUT_STATE InputManager::GetJPadXInputState(JOYPAD_NO no)
 {
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©æƒ…å ±
+	// ƒRƒ“ƒgƒ[ƒ‰î•ñ
 	GetJoypadXInputState(static_cast<int>(no), &joyXInState_);
 	return joyXInState_;
 }
@@ -292,11 +292,11 @@ InputManager::JOYPAD_IN_STATE InputManager::GetJPadInputState(JOYPAD_NO no)
 		idx = static_cast<int>(JOYPAD_BTN::L_TRIGGER);
 		ret.ButtonsNew[idx] = x.LeftTrigger; // L_TRIGGER
 
-		// å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯
+		// ¶ƒXƒeƒBƒbƒN
 		ret.AKeyLX = d.X;
 		ret.AKeyLY = d.Y;
 		
-		// å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯
+		// ‰EƒXƒeƒBƒbƒN
 		ret.AKeyRX = d.Rx;
 		ret.AKeyRY = d.Ry;
 
@@ -309,27 +309,27 @@ InputManager::JOYPAD_IN_STATE InputManager::GetJPadInputState(JOYPAD_NO no)
 		auto d = GetJPadDInputState(no);
 		int idx;
 
-		//   â–³
-		// â–¡  ã€‡
-		//   Ã—
+		//   ¢
+		//    Z
+		//   ~
 
 		idx = static_cast<int>(JOYPAD_BTN::TOP);
-		ret.ButtonsNew[idx] = d.Buttons[3];// â–³
+		ret.ButtonsNew[idx] = d.Buttons[3];// ¢
 
 		idx = static_cast<int>(JOYPAD_BTN::LEFT);
-		ret.ButtonsNew[idx] = d.Buttons[0];// â–¡
+		ret.ButtonsNew[idx] = d.Buttons[0];//  
 
 		idx = static_cast<int>(JOYPAD_BTN::RIGHT);
-		ret.ButtonsNew[idx] = d.Buttons[2];// ã€‡
+		ret.ButtonsNew[idx] = d.Buttons[2];// Z
 
 		idx = static_cast<int>(JOYPAD_BTN::DOWN);
-		ret.ButtonsNew[idx] = d.Buttons[1];// Ã—
+		ret.ButtonsNew[idx] = d.Buttons[1];// ~
 
-		// å·¦ã‚¹ãƒ†ã‚£ãƒƒã‚¯
+		// ¶ƒXƒeƒBƒbƒN
 		ret.AKeyLX = d.X;
 		ret.AKeyLY = d.Y;
 		
-		// å³ã‚¹ãƒ†ã‚£ãƒƒã‚¯
+		// ‰EƒXƒeƒBƒbƒN
 		ret.AKeyRX = d.Z;
 		ret.AKeyRY = d.Rz;
 
@@ -368,20 +368,20 @@ VECTOR InputManager::GetDirectionXZAKey(int aKeyX, int aKeyY)
 {
 	VECTOR ret = { 0.0f, 0.0f, 0.0f };
 
-	// ã‚¹ãƒ†ã‚£ãƒƒã‚¯ã®å…¥åŠ›å€¤ã‚’ -1.0 ï½ 1.0 ã«æ­£è¦åŒ–
+	// ƒXƒeƒBƒbƒN‚Ì“ü—Í’l‚ğ -1.0 ` 1.0 ‚É³‹K‰»
 	float dirX = static_cast<float>(aKeyX) / AKEY_VAL_MAX;
 	float dirZ = static_cast<float>(aKeyY) / AKEY_VAL_MAX;
 
-	// å††å½¢ãƒ‡ãƒƒãƒ‰ã‚¾ãƒ¼ãƒ³åˆ¤å®š
+	// ‰~Œ`ƒfƒbƒhƒ][ƒ“”»’è
 	float len = sqrtf(dirX * dirX + dirZ * dirZ);
 	if (len < THRESHOLD) { return ret; }
 
-	// å¯å¤‰ãƒ‡ãƒƒãƒ‰ã‚¾ãƒ¼ãƒ³å†ã‚¹ã‚±ãƒ¼ãƒªãƒ³ã‚°
+	// ‰Â•Ïƒfƒbƒhƒ][ƒ“ÄƒXƒP[ƒŠƒ“ƒO
 	float scale = (len - THRESHOLD) / (1.0f - THRESHOLD);
 	dirX = (dirX / len) * scale;
 	dirZ = (dirZ / len) * scale;
 
-	// Zã¯å‰ã«å€’ã™ã¨ãƒã‚¤ãƒŠã‚¹å€¤ãŒè¿”ã£ã¦ãã‚‹ã®ã§åè»¢
+	// Z‚Í‘O‚É“|‚·‚Æƒ}ƒCƒiƒX’l‚ª•Ô‚Á‚Ä‚­‚é‚Ì‚Å”½“]
 	ret = VNorm({ dirX, 0.0f, -dirZ });
 	return ret;
 }

@@ -15,13 +15,13 @@ void Camera::Init(void)
 	pos_ = DEFAULT_POS;
 	angles_ = DEFAULT_ANGLES;
 
-	// åˆæœŸã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰ã®è¨­å®š
+	// ‰ŠúƒJƒƒ‰ƒ‚[ƒh‚Ìİ’è
 	ChangeMode(MODE::FIXED_POINT);
 }
 
 void Camera::Update(void)
 {
-	// ãƒ¢ãƒ¼ãƒ‰ã”ã¨ã«åº§æ¨™ãƒ»è§’åº¦ã®æ›´æ–°ã‚’è¡Œã†
+	// ƒ‚[ƒh‚²‚Æ‚ÉÀ•WEŠp“x‚ÌXV‚ğs‚¤
 	switch (mode_)
 	{
 	case Camera::MODE::FIXED_POINT:
@@ -39,10 +39,10 @@ void Camera::Update(void)
 void Camera::SetBeforeDraw(void)
 {
 
-	// ã‚¯ãƒªãƒƒãƒ—è·é›¢ã‚’è¨­å®šã™ã‚‹(SetDrawScreenã§ãƒªã‚»ãƒƒãƒˆã•ã‚Œã‚‹)
+	// ƒNƒŠƒbƒv‹——£‚ğİ’è‚·‚é(SetDrawScreen‚ÅƒŠƒZƒbƒg‚³‚ê‚é)
 	SetCameraNearFar(CAMERA_NEAR, CAMERA_FAR);
 
-	// ãƒ¢ãƒ¼ãƒ‰ã«å¿œã˜ã¦æç”»ç”¨ã‚«ãƒ¡ãƒ©ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ã‚’åæ˜ ã™ã‚‹
+	// ƒ‚[ƒh‚É‰‚¶‚Ä•`‰æ—pƒJƒƒ‰ƒpƒ‰ƒ[ƒ^‚ğ”½‰f‚·‚é
 	switch (mode_)
 	{
 	case Camera::MODE::FIXED_POINT:
@@ -61,10 +61,10 @@ void Camera::DrawDebug(void)
 #ifdef _DEBUG
 	DrawFormatString(
 		0, 40, 0xffffff, 
-		"ã‚«ãƒ¡ãƒ©åº§æ¨™ï¼š(%.2f, %.2f, %.2f)", pos_.x, pos_.y, pos_.z);
+		"ƒJƒƒ‰À•WF(%.2f, %.2f, %.2f)", pos_.x, pos_.y, pos_.z);
 	DrawFormatString(
 		0, 60, 0xffffff,
-		"ã‚«ãƒ¡ãƒ©è§’åº¦ï¼š(%.2f, %.2f, %.2f)", 
+		"ƒJƒƒ‰Šp“xF(%.2f, %.2f, %.2f)", 
 		AsoUtility::Rad2DegF(angles_.x), 
 		AsoUtility::Rad2DegF(angles_.y),
 		AsoUtility::Rad2DegF(angles_.z)
@@ -84,64 +84,64 @@ void Camera::UpdateFree(void)
 {
 	auto& ins = InputManager::GetInstance();
 
-	// çŸ¢å°ã‚­ãƒ¼ã§ã‚«ãƒ¡ãƒ©ã®è§’åº¦ã‚’å¤‰ãˆã‚‹
+	// –îˆóƒL[‚ÅƒJƒƒ‰‚ÌŠp“x‚ğ•Ï‚¦‚é
 	float rotPow = 1.0f * DX_PI_F / 180.0f;
 	if (ins.IsNew(KEY_INPUT_DOWN))  { angles_.x += rotPow; }
 	if (ins.IsNew(KEY_INPUT_UP))    { angles_.x -= rotPow; }
 	if (ins.IsNew(KEY_INPUT_RIGHT)) { angles_.y += rotPow; }
 	if (ins.IsNew(KEY_INPUT_LEFT))  { angles_.y -= rotPow; }
 
-	// WASDã§ã‚«ãƒ¡ãƒ©ã‚’ç§»å‹•ã•ã›ã‚‹
+	// WASD‚ÅƒJƒƒ‰‚ğˆÚ“®‚³‚¹‚é
 	VECTOR dir = AsoUtility::VECTOR_ZERO;
 	if (ins.IsNew(KEY_INPUT_W)) { dir = { 0.0f, 0.0f, 1.0f }; }
 	if (ins.IsNew(KEY_INPUT_A)) { dir = { -1.0f, 0.0f, 0.0f }; }
 	if (ins.IsNew(KEY_INPUT_S)) { dir = { 0.0f, 0.0f, -1.0f }; }
 	if (ins.IsNew(KEY_INPUT_D)) { dir = { 1.0f, 0.0f, 0.0f }; }
 
-	// å…¥åŠ›ãŒã‚ã£ãŸå ´åˆã®ã¿ã€ç§»å‹•å‡¦ç†ã‚’è¡Œã†
+	// “ü—Í‚ª‚ ‚Á‚½ê‡‚Ì‚İAˆÚ“®ˆ—‚ğs‚¤
 	if (!AsoUtility::EqualsVZero(dir))
 	{
-		// â‘ ä¸‰è§’é–¢æ•°ã‚’ä½¿ç”¨ã—ãŸæ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã®å›è»¢å‡¦ç†(Yè»¸ã®ã¿)
+		// ‡@OŠpŠÖ”‚ğg—p‚µ‚½•ûŒüƒxƒNƒgƒ‹‚Ì‰ñ“]ˆ—(Y²‚Ì‚İ)
 		//float sinY = sinf(angles_.y);
 		//float cosY = cosf(angles_.y);
 		//float x = dir.x * cosY + dir.z * sinY;
 		//float z = -dir.x * sinY + dir.z * cosY;
 		//VECTOR moveDir = { x, 0.0f, z };
 
-		// â‘¡ä¸‰è§’é–¢æ•°ã‚’ä½¿ç”¨ã—ãŸæ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã®å›è»¢å‡¦ç†(Xè»¸ã¨Yè»¸)
+		// ‡AOŠpŠÖ”‚ğg—p‚µ‚½•ûŒüƒxƒNƒgƒ‹‚Ì‰ñ“]ˆ—(X²‚ÆY²)
 		//float sinX = sinf(angles_.x);
 		//float cosX = cosf(angles_.x);
 		//float sinY = sinf(angles_.y);
 		//float cosY = cosf(angles_.y);
 
-		// 1. ã¾ãšXè»¸å›è»¢ã‚’é©ç”¨
+		// 1. ‚Ü‚¸X²‰ñ“]‚ğ“K—p
 		//float x1 = dir.x;
 		//float y1 = dir.y * cosX - dir.z * sinX;
 		//float z1 = dir.y * sinX + dir.z * cosX;
 
-		// 2. æ¬¡ã«Yè»¸å›è»¢ã‚’é©ç”¨
+		// 2. Ÿ‚ÉY²‰ñ“]‚ğ“K—p
 		//float x2 = x1 * cosY + z1 * sinY;
 		//float y2 = y1;
 		//float z2 = -x1 * sinY + z1 * cosY;
 
 		//VECTOR moveDir = { x2, y2, z2 };
 
-		// â‘¢å›è»¢è¡Œåˆ—ã‚’ä½¿ç”¨ã—ãŸæ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã®å›è»¢å‡¦ç†
-		// ã‚ªã‚¤ãƒ©ãƒ¼ã‚’å›è»¢è¡Œåˆ—ã«å¤‰æ›
+		// ‡B‰ñ“]s—ñ‚ğg—p‚µ‚½•ûŒüƒxƒNƒgƒ‹‚Ì‰ñ“]ˆ—
+		// ƒIƒCƒ‰[‚ğ‰ñ“]s—ñ‚É•ÏŠ·
 		MATRIX matRotX = MGetRotX(angles_.x);
 		MATRIX matRotY = MGetRotY(angles_.y);
 		MATRIX matRotZ = MGetRotZ(angles_.z);
 
-		// å›è»¢è¡Œåˆ—ã‚’åˆæˆã™ã‚‹
+		// ‰ñ“]s—ñ‚ğ‡¬‚·‚é
 		MATRIX matRot = MGetIdent();
 		matRot = MMult(matRot, matRotX);
 		matRot = MMult(matRot, matRotY);
 		matRot = MMult(matRot, matRotZ);
 
-		// æ–¹å‘ãƒ™ã‚¯ãƒˆãƒ«ã‚’å›è»¢è¡Œåˆ—ã§å›è»¢ã•ã›ã‚‹
+		// •ûŒüƒxƒNƒgƒ‹‚ğ‰ñ“]s—ñ‚Å‰ñ“]‚³‚¹‚é
 		VECTOR moveDir = VTransform(dir, matRot);
 
-		// æ–¹å‘Ã—ã‚¹ãƒ”ãƒ¼ãƒ‰ã§ç§»å‹•é‡ã‚’ä½œã£ã¦ã€åº§æ¨™ã«è¶³ã—ã¦ç§»å‹•
+		// •ûŒü~ƒXƒs[ƒh‚ÅˆÚ“®—Ê‚ğì‚Á‚ÄAÀ•W‚É‘«‚µ‚ÄˆÚ“®
 		pos_ = VAdd(pos_, VScale(moveDir, SPEED_MOVE));
 	}
 }

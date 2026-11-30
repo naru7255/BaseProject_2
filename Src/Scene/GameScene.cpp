@@ -19,19 +19,19 @@ GameScene::~GameScene(void)
 void GameScene::Init(void)
 {
 
-	// ã‚°ãƒªãƒƒãƒ‰ç·š
+	// ƒOƒŠƒbƒhü
 	grid_ = new Grid();
 	grid_->Init();
 
-	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	// ƒvƒŒƒCƒ„[
 	player_ = new Player();
 	player_->Init();
 
-	// ã‚¹ãƒ†ãƒ¼ã‚¸
+	// ƒXƒe[ƒW
 	stage_ = new Stage();
 	stage_->Init();
 
-	// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰ã®å¤‰æ›´
+	// ƒJƒƒ‰ƒ‚[ƒh‚Ì•ÏX
 	SceneManager::GetInstance().GetCamera()
 		->ChangeMode(Camera::MODE::FREE);
 
@@ -40,16 +40,16 @@ void GameScene::Init(void)
 void GameScene::Update(void)
 {
 
-	// ã‚°ãƒªãƒƒãƒ‰ç·š
+	// ƒOƒŠƒbƒhü
 	grid_->Update();
 
-	// ã‚¹ãƒ†ãƒ¼ã‚¸
+	// ƒXƒe[ƒW
 	stage_->Update();
 
-	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	// ƒvƒŒƒCƒ„[
 	player_->Update();
 
-	// è¡çªåˆ¤å®š
+	// Õ“Ë”»’è
 	Collision();
 
 }
@@ -57,13 +57,13 @@ void GameScene::Update(void)
 void GameScene::Draw(void)
 {
 
-	// ã‚¹ãƒ†ãƒ¼ã‚¸
+	// ƒXƒe[ƒW
 	stage_->Draw();
 
-	// ã‚°ãƒªãƒƒãƒ‰ç·š
+	// ƒOƒŠƒbƒhü
 	grid_->Draw();
 
-	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	// ƒvƒŒƒCƒ„[
 	player_->Draw();
 
 }
@@ -71,15 +71,15 @@ void GameScene::Draw(void)
 void GameScene::Release(void)
 {
 
-	// ã‚°ãƒªãƒƒãƒ‰ç·š
+	// ƒOƒŠƒbƒhü
 	grid_->Release();
 	delete grid_;
 
-	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
+	// ƒvƒŒƒCƒ„[
 	player_->Release();
 	delete player_;
 
-	// ã‚¹ãƒ†ãƒ¼ã‚¸
+	// ƒXƒe[ƒW
 	stage_->Release();
 	delete stage_;
 
@@ -88,7 +88,7 @@ void GameScene::Release(void)
 void GameScene::Collision(void)
 {
 
-	// ã‚¹ãƒ†ãƒ¼ã‚¸ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¡çª
+	// ƒXƒe[ƒW‚ÆƒvƒŒƒCƒ„[‚ÌÕ“Ë
 	CollisionStage();
 
 }
@@ -96,20 +96,20 @@ void GameScene::Collision(void)
 void GameScene::CollisionStage(void)
 {
 
-	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ–ãƒ­ãƒƒã‚¯ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¡çª
+	// ƒXƒe[ƒWƒuƒƒbƒN‚ÆƒvƒŒƒCƒ„[‚ÌÕ“Ë
 	VECTOR playerPos = player_->GetPos();
 
-	// ç·šåˆ†ã®ä¸Šåº§æ¨™
+	// ü•ª‚ÌãÀ•W
 	VECTOR topPos = playerPos;
 	topPos.y = playerPos.y + (Player::COLLISION_LEN * 2.0f);
 	lineTopPos_ = topPos;
 
-	// ç·šåˆ†ã®ä¸‹åº§æ¨™
+	// ü•ª‚Ì‰ºÀ•W
 	VECTOR downPos = playerPos;
 	downPos.y = playerPos.y - Player::COLLISION_LEN;
 	lineDownPos_ = downPos;
 
-	// ç·šåˆ†ã¨ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«ã®è¡çªåˆ¤å®š
+	// ü•ª‚ÆƒXƒe[ƒWƒ‚ƒfƒ‹‚ÌÕ“Ë”»’è
 
 
 }

@@ -8,26 +8,26 @@ class InputManager
 
 public:
 
-	// ã‚¢ãƒŠãƒ­ã‚°ã‚­ãƒ¼ã®æœ€å¤§å€¤
+	// ƒAƒiƒƒOƒL[‚ÌÅ‘å’l
 	static constexpr float AKEY_VAL_MAX = 1000.0f;
 
-	// ã‚¢ãƒŠãƒ­ã‚°ã‚­ãƒ¼ã®å…¥åŠ›å—ä»˜ã—ãã„å€¤(0.0ï½ž1.0)
+	// ƒAƒiƒƒOƒL[‚Ì“ü—ÍŽó•t‚µ‚«‚¢’l(0.0`1.0)
 	static constexpr float THRESHOLD = 0.35f;
 
-	// ã‚²ãƒ¼ãƒ ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®èªè­˜ç•ªå·
-	// DxLibå®šæ•°ã€DX_INPUT_PAD1ç­‰ã«å¯¾å¿œ
+	// ƒQ[ƒ€ƒRƒ“ƒgƒ[ƒ‰[‚Ì”FŽ¯”Ô†
+	// DxLib’è”ADX_INPUT_PAD1“™‚É‘Î‰ž
 	enum class JOYPAD_NO
 	{
-		KEY_PAD1,			// ã‚­ãƒ¼å…¥åŠ›ã¨ãƒ‘ãƒƒãƒ‰ï¼‘å…¥åŠ›
-		PAD1,				// ãƒ‘ãƒƒãƒ‰ï¼‘å…¥åŠ›
-		PAD2,				// ãƒ‘ãƒƒãƒ‰ï¼’å…¥åŠ›
-		PAD3,				// ãƒ‘ãƒƒãƒ‰ï¼“å…¥åŠ›
-		PAD4,				// ãƒ‘ãƒƒãƒ‰ï¼”å…¥åŠ›
-		INPUT_KEY = 4096	// ã‚­ãƒ¼å…¥åŠ›
+		KEY_PAD1,			// ƒL[“ü—Í‚Æƒpƒbƒh‚P“ü—Í
+		PAD1,				// ƒpƒbƒh‚P“ü—Í
+		PAD2,				// ƒpƒbƒh‚Q“ü—Í
+		PAD3,				// ƒpƒbƒh‚R“ü—Í
+		PAD4,				// ƒpƒbƒh‚S“ü—Í
+		INPUT_KEY = 4096	// ƒL[“ü—Í
 	};
 
-	// ã‚²ãƒ¼ãƒ ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã‚¿ã‚¤ãƒ—
-	// DxLibå®šæ•°ã€DX_OTHERç­‰ã«å¯¾å¿œ
+	// ƒQ[ƒ€ƒRƒ“ƒgƒ[ƒ‰[ƒ^ƒCƒv
+	// DxLib’è”ADX_OTHER“™‚É‘Î‰ž
 	enum class JOYPAD_TYPE
 	{
 		OTHER = 0,
@@ -41,7 +41,7 @@ public:
 		MAX
 	};
 
-	// ã‚²ãƒ¼ãƒ ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ãƒœã‚¿ãƒ³
+	// ƒQ[ƒ€ƒRƒ“ƒgƒ[ƒ‰[ƒ{ƒ^ƒ“
 	enum class JOYPAD_BTN
 	{
 		LEFT = 0,
@@ -53,7 +53,7 @@ public:
 		MAX
 	};
 
-	// ã‚²ãƒ¼ãƒ ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ãƒ¼ã®å…¥åŠ›æƒ…å ±
+	// ƒQ[ƒ€ƒRƒ“ƒgƒ[ƒ‰[‚Ì“ü—Íî•ñ
 	struct JOYPAD_IN_STATE
 	{
 		unsigned char ButtonsOld[static_cast<int>(JOYPAD_BTN::MAX)];
@@ -68,139 +68,139 @@ public:
 		int AKeyRY;
 	};
 
-	// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã‚’æ˜Žç¤ºçš„ã«ç”Ÿæˆ
+	// ƒCƒ“ƒXƒ^ƒ“ƒX‚ð–¾Ž¦“I‚É¶¬
 	static void CreateInstance(void);
 
-	// ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹ã®å–å¾—
+	// ƒCƒ“ƒXƒ^ƒ“ƒX‚ÌŽæ“¾
 	static InputManager& GetInstance(void);
 
-	// åˆæœŸåŒ–
+	// ‰Šú‰»
 	void Init(void);
 
-	// æ›´æ–°
+	// XV
 	void Update(void);
 
-	// ãƒªã‚½ãƒ¼ã‚¹ã®ç ´æ£„
+	// ƒŠƒ\[ƒX‚Ì”jŠü
 	void Destroy(void);
 
-	// åˆ¤å®šã‚’è¡Œã†ã‚­ãƒ¼ã‚’è¿½åŠ 
+	// ”»’è‚ðs‚¤ƒL[‚ð’Ç‰Á
 	void Add(int key);
 
-	// åˆ¤å®šã‚’è¡Œã†ã‚­ãƒ¼ã‚’ã‚¯ãƒªã‚¢
+	// ”»’è‚ðs‚¤ƒL[‚ðƒNƒŠƒA
 	void Clear(void);
 
-	// ã‚­ãƒ¼ã®æŠ¼ä¸‹åˆ¤å®š
+	// ƒL[‚Ì‰Ÿ‰º”»’è
 	bool IsNew(int key) const;
 
-	// ã‚­ãƒ¼ã®æŠ¼ä¸‹åˆ¤å®š(æŠ¼ã—ã£ã±ãªã—ã¯NG)
+	// ƒL[‚Ì‰Ÿ‰º”»’è(‰Ÿ‚µ‚Á‚Ï‚È‚µ‚ÍNG)
 	bool IsTrgDown(int key) const;
 
-	// ã‚­ãƒ¼ã‚’é›¢ã—ãŸæ™‚ã®åˆ¤å®š
+	// ƒL[‚ð—£‚µ‚½Žž‚Ì”»’è
 	bool IsTrgUp(int key) const;
 
-	// ãƒžã‚¦ã‚¹åº§æ¨™ã®å–å¾—
+	// ƒ}ƒEƒXÀ•W‚ÌŽæ“¾
 	Vector2 GetMousePos(void) const;
 
-	// ãƒžã‚¦ã‚¹ã®ã‚¯ãƒªãƒƒã‚¯çŠ¶æ…‹ã‚’å–å¾—(MOUSE_INPUT_LEFTã€RIGHT)
+	// ƒ}ƒEƒX‚ÌƒNƒŠƒbƒNó‘Ô‚ðŽæ“¾(MOUSE_INPUT_LEFTARIGHT)
 	int GetMouse(void) const;
 
-	// ãƒžã‚¦ã‚¹ãŒå·¦ã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã‹
+	// ƒ}ƒEƒX‚ª¶ƒNƒŠƒbƒN‚³‚ê‚½‚©
 	bool IsClickMouseLeft(void) const;
 
-	// ãƒžã‚¦ã‚¹ãŒå³ã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã‹
+	// ƒ}ƒEƒX‚ª‰EƒNƒŠƒbƒN‚³‚ê‚½‚©
 	bool IsClickMouseRight(void) const;
 
-	// ãƒžã‚¦ã‚¹ãŒå·¦ã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã‹(æŠ¼ã—ã£ã±ãªã—ã¯NG)
+	// ƒ}ƒEƒX‚ª¶ƒNƒŠƒbƒN‚³‚ê‚½‚©(‰Ÿ‚µ‚Á‚Ï‚È‚µ‚ÍNG)
 	bool IsTrgMouseLeft(void) const;
 
-	// ãƒžã‚¦ã‚¹ãŒå³ã‚¯ãƒªãƒƒã‚¯ã•ã‚ŒãŸã‹(æŠ¼ã—ã£ã±ãªã—ã¯NG)
+	// ƒ}ƒEƒX‚ª‰EƒNƒŠƒbƒN‚³‚ê‚½‚©(‰Ÿ‚µ‚Á‚Ï‚È‚µ‚ÍNG)
 	bool IsTrgMouseRight(void) const;
 
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®å…¥åŠ›æƒ…å ±ã‚’å–å¾—ã™ã‚‹
+	// ƒRƒ“ƒgƒ[ƒ‰‚Ì“ü—Íî•ñ‚ðŽæ“¾‚·‚é
 	JOYPAD_IN_STATE GetJPadInputState(JOYPAD_NO no);
 
-	// ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸ
+	// ƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½
 	bool IsPadBtnNew(JOYPAD_NO no, JOYPAD_BTN btn) const;
 	bool IsPadBtnTrgDown(JOYPAD_NO no, JOYPAD_BTN btn) const;
 	bool IsPadBtnTrgUp(JOYPAD_NO no, JOYPAD_BTN btn) const;
 
-	// ã‚¢ãƒŠãƒ­ã‚°ã‚­ãƒ¼ã®å…¥åŠ›å€¤ã‹ã‚‰æ–¹å‘ã‚’å–å¾—
+	// ƒAƒiƒƒOƒL[‚Ì“ü—Í’l‚©‚ç•ûŒü‚ðŽæ“¾
 	VECTOR GetDirectionXZAKey(int aKeyX, int aKeyY);
 
 private:
 
-	// ã‚­ãƒ¼æƒ…å ±
+	// ƒL[î•ñ
 	struct Info
 	{
-		int key;			// ã‚­ãƒ¼ID
-		bool keyOld;		// 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®æŠ¼ä¸‹çŠ¶æ…‹
-		bool keyNew;		// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã®æŠ¼ä¸‹çŠ¶æ…‹
-		bool keyTrgDown;	// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‹
-		bool keyTrgUp;		// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒœã‚¿ãƒ³ãŒé›¢ã•ã‚ŒãŸã‹
+		int key;			// ƒL[ID
+		bool keyOld;		// 1ƒtƒŒ[ƒ€‘O‚Ì‰Ÿ‰ºó‘Ô
+		bool keyNew;		// Œ»ƒtƒŒ[ƒ€‚Ì‰Ÿ‰ºó‘Ô
+		bool keyTrgDown;	// Œ»ƒtƒŒ[ƒ€‚Åƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚©
+		bool keyTrgUp;		// Œ»ƒtƒŒ[ƒ€‚Åƒ{ƒ^ƒ“‚ª—£‚³‚ê‚½‚©
 	};
 
-	// ãƒžã‚¦ã‚¹
+	// ƒ}ƒEƒX
 	struct MouseInfo
 	{
-		int key;			// ã‚­ãƒ¼ID
-		bool keyOld;		// 1ãƒ•ãƒ¬ãƒ¼ãƒ å‰ã®æŠ¼ä¸‹çŠ¶æ…‹
-		bool keyNew;		// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã®æŠ¼ä¸‹çŠ¶æ…‹
-		bool keyTrgDown;	// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒœã‚¿ãƒ³ãŒæŠ¼ã•ã‚ŒãŸã‹
-		bool keyTrgUp;		// ç¾ãƒ•ãƒ¬ãƒ¼ãƒ ã§ãƒœã‚¿ãƒ³ãŒé›¢ã•ã‚ŒãŸã‹
+		int key;			// ƒL[ID
+		bool keyOld;		// 1ƒtƒŒ[ƒ€‘O‚Ì‰Ÿ‰ºó‘Ô
+		bool keyNew;		// Œ»ƒtƒŒ[ƒ€‚Ì‰Ÿ‰ºó‘Ô
+		bool keyTrgDown;	// Œ»ƒtƒŒ[ƒ€‚Åƒ{ƒ^ƒ“‚ª‰Ÿ‚³‚ê‚½‚©
+		bool keyTrgUp;		// Œ»ƒtƒŒ[ƒ€‚Åƒ{ƒ^ƒ“‚ª—£‚³‚ê‚½‚©
 	};
 
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©æƒ…å ±
+	// ƒRƒ“ƒgƒ[ƒ‰î•ñ
 	DINPUT_JOYSTATE joyDInState_;
 
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©æƒ…å ±(XBOX)
+	// ƒRƒ“ƒgƒ[ƒ‰î•ñ(XBOX)
 	XINPUT_STATE joyXInState_;
 
-	// ã‚·ãƒ³ã‚°ãƒ«ãƒˆãƒ³ç”¨ã‚¤ãƒ³ã‚¹ã‚¿ãƒ³ã‚¹
+	// ƒVƒ“ƒOƒ‹ƒgƒ“—pƒCƒ“ƒXƒ^ƒ“ƒX
 	static InputManager* instance_;
 
-	// ã‚­ãƒ¼æƒ…å ±
+	// ƒL[î•ñ
 	std::map<int, InputManager::Info> keyInfos_;
 	InputManager::Info infoEmpty_;
 
-	// ãƒžã‚¦ã‚¹æƒ…å ±
+	// ƒ}ƒEƒXî•ñ
 	std::map<int, InputManager::MouseInfo> mouseInfos_;
 	InputManager::MouseInfo mouseInfoEmpty_;
 
-	// ãƒžã‚¦ã‚¹ã‚«ãƒ¼ã‚½ãƒ«ã®ä½ç½®
+	// ƒ}ƒEƒXƒJ[ƒ\ƒ‹‚ÌˆÊ’u
 	Vector2 mousePos_;
 	
-	// ãƒžã‚¦ã‚¹ãƒœã‚¿ãƒ³ã®å…¥åŠ›çŠ¶æ…‹
+	// ƒ}ƒEƒXƒ{ƒ^ƒ“‚Ì“ü—Íó‘Ô
 	int mouseInput_;
 
-	// ãƒ‘ãƒƒãƒ‰æƒ…å ±
+	// ƒpƒbƒhî•ñ
 	JOYPAD_IN_STATE padInfos_[5];
 
-	// ãƒ‡ãƒ•ã‚©ãƒ«ãƒˆã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚’privateã«ã—ã¦ã€
-	// å¤–éƒ¨ã‹ã‚‰ç”Ÿæˆã§ããªã„æ§˜ã«ã™ã‚‹
+	// ƒfƒtƒHƒ‹ƒgƒRƒ“ƒXƒgƒ‰ƒNƒ^‚ðprivate‚É‚µ‚ÄA
+	// ŠO•”‚©‚ç¶¬‚Å‚«‚È‚¢—l‚É‚·‚é
 	InputManager(void);
 
-	// ã‚³ãƒ”ãƒ¼ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚‚åŒæ§˜
+	// ƒRƒs[ƒRƒ“ƒXƒgƒ‰ƒNƒ^‚à“¯—l
 	InputManager(const InputManager& instance) = delete;
 
-	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿ã‚‚åŒæ§˜
+	// ƒfƒXƒgƒ‰ƒNƒ^‚à“¯—l
 	~InputManager(void) = default;
 
-	// é…åˆ—ã®ä¸­ã‹ã‚‰ã‚­ãƒ¼æƒ…å ±ã‚’å–å¾—ã™ã‚‹
+	// ”z—ñ‚Ì’†‚©‚çƒL[î•ñ‚ðŽæ“¾‚·‚é
 	const InputManager::Info& Find(int key) const;
 
-	// é…åˆ—ã®ä¸­ã‹ã‚‰ãƒžã‚¦ã‚¹æƒ…å ±ã‚’å–å¾—ã™ã‚‹
+	// ”z—ñ‚Ì’†‚©‚çƒ}ƒEƒXî•ñ‚ðŽæ“¾‚·‚é
 	const InputManager::MouseInfo& FindMouse(int key) const;
 
-	// æŽ¥ç¶šã•ã‚ŒãŸã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®ç¨®åˆ¥ã‚’å–å¾—ã™ã‚‹
+	// Ú‘±‚³‚ê‚½ƒRƒ“ƒgƒ[ƒ‰‚ÌŽí•Ê‚ðŽæ“¾‚·‚é
 	JOYPAD_TYPE GetJPadType(JOYPAD_NO no) const;
 
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®å…¥åŠ›æƒ…å ±ã‚’å–å¾—ã™ã‚‹
+	// ƒRƒ“ƒgƒ[ƒ‰‚Ì“ü—Íî•ñ‚ðŽæ“¾‚·‚é
 	DINPUT_JOYSTATE GetJPadDInputState(JOYPAD_NO no);
 
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©(XBOX)ã®å…¥åŠ›æƒ…å ±ã‚’å–å¾—ã™ã‚‹
+	// ƒRƒ“ƒgƒ[ƒ‰(XBOX)‚Ì“ü—Íî•ñ‚ðŽæ“¾‚·‚é
 	XINPUT_STATE GetJPadXInputState(JOYPAD_NO no);
 
-	// ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®å…¥åŠ›æƒ…å ±ã‚’æ›´æ–°ã™ã‚‹
+	// ƒRƒ“ƒgƒ[ƒ‰‚Ì“ü—Íî•ñ‚ðXV‚·‚é
 	void SetJPadInState(JOYPAD_NO jpNo);
 
 };

@@ -6,71 +6,71 @@ class Camera
 
 public:
 
-	// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰
+	// ƒJƒƒ‰ƒ‚[ƒh
 	enum class MODE
 	{
 		NONE,
-		FIXED_POINT,	// å®šç‚¹ã‚«ãƒ¡ãƒ©
-		FREE,			// ãƒ•ãƒªãƒ¼ãƒ¢ãƒ¼ãƒ‰
-		FOLLOW,			// è¿½å¾“ãƒ¢ãƒ¼ãƒ‰
+		FIXED_POINT,	// ’è“_ƒJƒƒ‰
+		FREE,			// ƒtƒŠ[ƒ‚[ƒh
+		FOLLOW,			// ’Ç]ƒ‚[ƒh
 	};
 
-	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸä½ç½®
+	// ƒJƒƒ‰‚Ì‰ŠúˆÊ’u
 	static constexpr VECTOR DEFAULT_POS = 
 		{ 0.0f, 600.0f, -800.0f };
 
-	// ã‚«ãƒ¡ãƒ©ã®åˆæœŸè§’åº¦
+	// ƒJƒƒ‰‚Ì‰ŠúŠp“x
 	static constexpr VECTOR DEFAULT_ANGLES = 
 		{ 15.0f * DX_PI_F / 180.0f, 0.0f, 0.0f };
 
-	// ã‚«ãƒ¡ãƒ©ã‚¯ãƒªãƒƒãƒ—ï¼šNEAR
+	// ƒJƒƒ‰ƒNƒŠƒbƒvFNEAR
 	static constexpr float CAMERA_NEAR = 3.0f;
 
-	// ã‚«ãƒ¡ãƒ©ã‚¯ãƒªãƒƒãƒ—ï¼šFAR
+	// ƒJƒƒ‰ƒNƒŠƒbƒvFFAR
 	static constexpr float CAMERA_FAR = 5000.0f;
 
-	// ã‚«ãƒ¡ãƒ©ã‚¹ãƒ”ãƒ¼ãƒ‰(ç§»å‹•)
+	// ƒJƒƒ‰ƒXƒs[ƒh(ˆÚ“®)
 	static constexpr float SPEED_MOVE = 10.0f;
 
-	// ã‚«ãƒ¡ãƒ©ã‚¹ãƒ”ãƒ¼ãƒ‰(åº¦)
+	// ƒJƒƒ‰ƒXƒs[ƒh(“x)
 	static constexpr float SPEED_ANGLE_DEG = 1.0f;
 
-	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
 	Camera(void);
 
-	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// ƒfƒXƒgƒ‰ƒNƒ^
 	~Camera(void);
 
-	// åˆæœŸåŒ–
+	// ‰Šú‰»
 	void Init(void);
 
-	// æ›´æ–°
+	// XV
 	void Update(void);
 
-	// æç”»å‰ã®ã‚«ãƒ¡ãƒ©è¨­å®š
+	// •`‰æ‘O‚ÌƒJƒƒ‰Ý’è
 	void SetBeforeDraw(void);
 
-	// ãƒ‡ãƒãƒƒã‚°ç”¨æç”»
+	// ƒfƒoƒbƒO—p•`‰æ
 	void DrawDebug(void);
 
-	// è§£æ”¾
+	// ‰ð•ú
 	void Release(void);
 
-	// ãƒ¢ãƒ¼ãƒ‰ã®å¤‰æ›´
+	// ƒ‚[ƒh‚Ì•ÏX
 	void ChangeMode(MODE mode) { mode_ = mode; }
 
 private:
 
-	// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰
+	// ƒJƒƒ‰ƒ‚[ƒh
 	MODE mode_;
 
-	// ã‚«ãƒ¡ãƒ©ã®ä½ç½®
+	// ƒJƒƒ‰‚ÌˆÊ’u
 	VECTOR pos_;
 
-	// ã‚«ãƒ¡ãƒ©è§’åº¦(rad)
+	// ƒJƒƒ‰Šp“x(rad)
 	VECTOR angles_;
 
-	// ãƒ¢ãƒ¼ãƒ‰ã”ã¨ã®æ›´æ–°
+	// ƒ‚[ƒh‚²‚Æ‚ÌXV
 	void UpdateFixedPoint(void);
 	void UpdateFree(void);
 	void UpdateFollow(void);

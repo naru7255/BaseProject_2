@@ -7,7 +7,7 @@ class Player
 
 public:
 
-	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ç¨®åˆ¥
+	// ƒAƒjƒ[ƒVƒ‡ƒ“Ží•Ê
 	enum class ANIM_TYPE
 	{
 		IDLE,
@@ -15,69 +15,69 @@ public:
 		MAX,
 	};
 
-	// ãƒ¢ãƒ‡ãƒ«ã®å¤§ãã•
+	// ƒ‚ƒfƒ‹‚Ì‘å‚«‚³
 	static constexpr VECTOR SCALES = { 1.0f, 1.0f, 1.0f };
 
-	// åˆæœŸä½ç½®
+	// ‰ŠúˆÊ’u
 	static constexpr VECTOR DEFAULT_POS = { 0.0f, 10.0f, 0.0f };
 
-	// ç§»å‹•ã‚¹ãƒ”ãƒ¼ãƒ‰
+	// ˆÚ“®ƒXƒs[ƒh
 	static constexpr float SPEED_MOVE = 10.0f;
 
-	// åœ°é¢è¡çªç”¨ç·šåˆ†ã®é•·ã•
+	// ’n–ÊÕ“Ë—pü•ª‚Ì’·‚³
 	static constexpr float COLLISION_LEN = 10.0f;
 
-	// ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// ƒRƒ“ƒXƒgƒ‰ƒNƒ^
 	Player(void);
 
-	// ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
+	// ƒfƒXƒgƒ‰ƒNƒ^
 	~Player(void);
 
-	// åˆæœŸåŒ–
+	// ‰Šú‰»
 	void Init(void);
 
-	// æ›´æ–°
+	// XV
 	void Update(void);
 
-	// æç”»
+	// •`‰æ
 	void Draw(void);
 
-	// è§£æ”¾
+	// ‰ð•ú
 	void Release(void);
 
-	// åº§æ¨™ã®å–å¾—
+	// À•W‚ÌŽæ“¾
 	VECTOR GetPos(void);
 
-	// åº§æ¨™ã®è¨­å®š
+	// À•W‚ÌÝ’è
 	void SetPos(VECTOR pos);
 
-	// è¡çªåˆ¤å®šã«æŒ‡å®šåº§æ¨™ã«æŠ¼ã—æˆ»ã™
+	// Õ“Ë”»’è‚ÉŽw’èÀ•W‚É‰Ÿ‚µ–ß‚·
 	void CollisionStage(VECTOR pos);
 
 private:
 
-	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ¶å¾¡
+	// ƒAƒjƒ[ƒVƒ‡ƒ“§Œä
 	AnimationController* animationController_;
 
-	// ãƒ¢ãƒ‡ãƒ«ã®ãƒãƒ³ãƒ‰ãƒ«ID
+	// ƒ‚ƒfƒ‹‚Ìƒnƒ“ƒhƒ‹ID
 	int modelId_;
 
-	// å¤§ãã•
+	// ‘å‚«‚³
 	VECTOR scales_;
 
-	// è§’åº¦
+	// Šp“x
 	VECTOR angles_;
 
-	// ãƒ­ãƒ¼ã‚«ãƒ«è§’åº¦
+	// ƒ[ƒJƒ‹Šp“x
 	VECTOR localAngles_;
 
-	// åº§æ¨™
+	// À•W
 	VECTOR pos_;
 
-	// ã‚¸ãƒ£ãƒ³ãƒ—åŠ›
+	// ƒWƒƒƒ“ƒv—Í
 	float jumpPow_;
 
-	// ç§»å‹•å‡¦ç†
+	// ˆÚ“®ˆ—
 	void ProcessMove(void);
 
 };
