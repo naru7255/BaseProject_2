@@ -1,5 +1,6 @@
 #pragma once
 #include <DxLib.h>
+class Player;
 
 class Camera
 {
@@ -23,6 +24,18 @@ public:
 	static constexpr VECTOR DEFAULT_ANGLES = 
 		{ 15.0f * DX_PI_F / 180.0f, 0.0f, 0.0f };
 
+	// カメラの初期注視点
+	static constexpr VECTOR DEFAULT_TARGET_POS = 
+		{ 0.0f, 0.0f, 0.0f };
+
+	// 注視点からカメラ位置までの相対座標
+	static constexpr VECTOR FOLLOW_CAMERA_LOCAL_POS = 
+		{ 0.0f, 30.0f, -250.0f };
+
+	// 追従座標から注視点までの相対座標
+	static constexpr VECTOR FOLLOW_TARGET_LOCAL_POS = 
+		{ 0.0f, 120.0f, 0.0f };
+
 	// カメラクリップ：NEAR
 	static constexpr float CAMERA_NEAR = 3.0f;
 
@@ -34,6 +47,16 @@ public:
 
 	// カメラスピード(度)
 	static constexpr float SPEED_ANGLE_DEG = 1.0f;
+
+	// カメラスピード(ラジアン)
+	static constexpr float SPEED_ANGLE_RAD = 
+		SPEED_ANGLE_DEG * DX_PI_F / 180.0f;
+
+	// カメラのX回転上限度角
+	static constexpr float LIMIT_X_UP_RAD = 
+		40.0f * (DX_PI_F / 180.0f);
+	static constexpr float LIMIT_X_DW_RAD = 
+		10.0f * (DX_PI_F / 180.0f);
 
 	// コンストラクタ
 	Camera(void);
@@ -59,7 +82,16 @@ public:
 	// モードの変更
 	void ChangeMode(MODE mode) { mode_ = mode; }
 
+	// 追従対象の設定
+	void SetFollow(Player* follow);
+
+	// カメラ角度(rad)の取得
+	const VECTOR& GetAngles(void) const { return angles_; }
+
 private:
+
+	// 追従対象
+	Player* follow_;
 
 	// カメラモード
 	MODE mode_;
@@ -70,9 +102,15 @@ private:
 	// カメラ角度(rad)
 	VECTOR angles_;
 
+	// 注視点
+	VECTOR targetPos_;
+
 	// モードごとの更新
 	void UpdateFixedPoint(void);
 	void UpdateFree(void);
 	void UpdateFollow(void);
+
+	// カメラの回転処理
+	void ProcessRot(void);
 
 };

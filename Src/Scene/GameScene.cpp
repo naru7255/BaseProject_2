@@ -32,8 +32,9 @@ void GameScene::Init(void)
 	stage_->Init();
 
 	// カメラモードの変更
-	SceneManager::GetInstance().GetCamera()
-		->ChangeMode(Camera::MODE::FREE);
+	Camera* camera = SceneManager::GetInstance().GetCamera();
+	camera->SetFollow(player_);
+	camera->ChangeMode(Camera::MODE::FOLLOW);
 
 }
 

@@ -140,7 +140,20 @@ void Player::ProcessMove(void)
 	}
 	else
 	{
-		
+
+		// カメラの取得
+		Camera* camera = SceneManager::GetInstance().GetCamera();
+
+		// カメラ角度を取得
+		const VECTOR& angles = camera->GetAngles();
+
+		// カメラ角度のY軸のみ回転行列を作成
+		MATRIX mat = MGetIdent();
+		mat = MMult(mat, MGetRotY(angles.y));
+
+		// 入力方向をカメラ方向へ回転させる
+		moveDir = VTransform(moveDir, mat);
+
 		// 移動量を計算する(方向×スピード)
 		VECTOR movePow = VScale(moveDir, SPEED_MOVE);
 		

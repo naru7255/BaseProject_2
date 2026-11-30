@@ -1,5 +1,6 @@
 #include "../Utility/AsoUtility.h"
 #include "../Manager/InputManager.h"
+#include "../Object/Player.h"
 #include "Camera.h"
 
 Camera::Camera(void)
@@ -14,6 +15,8 @@ void Camera::Init(void)
 {
 	pos_ = DEFAULT_POS;
 	angles_ = DEFAULT_ANGLES;
+	targetPos_ = DEFAULT_TARGET_POS;
+	follow_ = nullptr;
 
 	// 初期カメラモードの設定
 	ChangeMode(MODE::FIXED_POINT);
@@ -51,6 +54,8 @@ void Camera::SetBeforeDraw(void)
 			pos_, angles_.x, angles_.y, angles_.z);
 		break;
 	case Camera::MODE::FOLLOW:
+		SetCameraPositionAndTargetAndUpVec(
+			pos_, targetPos_, AsoUtility::DIR_U);
 		break;
 	}
 
@@ -76,6 +81,11 @@ void Camera::Release(void)
 {
 }
 
+void Camera::SetFollow(Player* follow)
+{
+	follow_ = follow;
+}
+
 void Camera::UpdateFixedPoint(void)
 {
 }
@@ -84,12 +94,8 @@ void Camera::UpdateFree(void)
 {
 	auto& ins = InputManager::GetInstance();
 
-	// 矢印キーでカメラの角度を変える
-	float rotPow = 1.0f * DX_PI_F / 180.0f;
-	if (ins.IsNew(KEY_INPUT_DOWN))  { angles_.x += rotPow; }
-	if (ins.IsNew(KEY_INPUT_UP))    { angles_.x -= rotPow; }
-	if (ins.IsNew(KEY_INPUT_RIGHT)) { angles_.y += rotPow; }
-	if (ins.IsNew(KEY_INPUT_LEFT))  { angles_.y -= rotPow; }
+	// 回転操作
+	ProcessRot();
 
 	// WASDでカメラを移動させる
 	VECTOR dir = AsoUtility::VECTOR_ZERO;
@@ -148,4 +154,59 @@ void Camera::UpdateFree(void)
 
 void Camera::UpdateFollow(void)
 {
+	// 回転操作
+	ProcessRot();
+
+	// 同期先の座標
+	VECTOR pos = follow_->GetPos();
+
+	// 回転行列を合成する
+	MATRIX matRot = MGetIdent();
+	matRot = MMult(matRot, MGetRotX(angles_.x));
+	matRot = MMult(matRot, MGetRotY(angles_.y));
+	matRot = MMult(matRot, MGetRotZ(angles_.z));
+
+	// 注視点は追従座標に固定オフセットを加えた位置（回転させない）
+	targetPos_ = VAdd(pos, FOLLOW_TARGET_LOCAL_POS);
+
+	// 注視点からカメラ位置までの相対座標を回転
+	VECTOR cameraLocalPos = VTransform(FOLLOW_CAMERA_LOCAL_POS, matRot);
+
+	// 注視点を中心にカメラを周回させる
+	pos_ = VAdd(targetPos_, cameraLocalPos);
+}
+
+void Camera::ProcessRot(void)
+{
+	auto& ins = InputManager::GetInstance();
+
+	// ゲームパッドの接続数で処理を分ける
+	if (GetJoypadNum() == 0)
+	{
+		if (ins.IsNew(KEY_INPUT_DOWN))  { angles_.x += SPEED_ANGLE_RAD; }
+		if (ins.IsNew(KEY_INPUT_UP))    { angles_.x -= SPEED_ANGLE_RAD; }
+		if (ins.IsNew(KEY_INPUT_RIGHT)) { angles_.y += SPEED_ANGLE_RAD; }
+		if (ins.IsNew(KEY_INPUT_LEFT))  { angles_.y -= SPEED_ANGLE_RAD; }
+	}
+	else
+	{
+		InputManager::JOYPAD_IN_STATE padState =
+			ins.GetJPadInputState(InputManager::JOYPAD_NO::PAD1);
+
+		// 右スティックの傾き
+		VECTOR dir = ins.GetDirectionXZAKey(
+			padState.AKeyRX, padState.AKeyRY);
+		angles_.y += dir.x * SPEED_ANGLE_RAD;
+		angles_.x += dir.z * SPEED_ANGLE_RAD;
+	}
+
+	// 角度制限
+	if (angles_.x < -LIMIT_X_DW_RAD)
+	{
+		angles_.x = -LIMIT_X_DW_RAD;
+	}
+	if (angles_.x > LIMIT_X_UP_RAD)
+	{
+		angles_.x = LIMIT_X_UP_RAD;
+	}
 }
