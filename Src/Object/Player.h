@@ -7,6 +7,14 @@ class Player
 
 public:
 
+	// アニメーション種別
+	enum class ANIM_TYPE
+	{
+		IDLE,
+		WALK,
+		MAX,
+	};
+
 	// モデルの大きさ
 	static constexpr VECTOR SCALES = { 1.0f, 1.0f, 1.0f };
 

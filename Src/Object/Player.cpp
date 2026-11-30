@@ -18,59 +18,71 @@ Player::~Player(void)
 void Player::Init(void)
 {
 
-	// ãƒ¢ãƒ‡ãƒ«ã®ãƒ­ãƒ¼ãƒ‰
+	// ƒ‚ƒfƒ‹‚Ìƒ[ƒh
 	modelId_ = MV1LoadModel(
 		(Application::PATH_MODEL + "Player/Player.mv1").c_str());
 
-	// ãƒ¢ãƒ‡ãƒ«ã®å¤§ãã•
+	// ƒ‚ƒfƒ‹‚Ì‘å‚«‚³
 	scales_ = SCALES;
 	MV1SetScale(modelId_, scales_);
 
-	// ãƒ¢ãƒ‡ãƒ«ã®è§’åº¦
+	// ƒ‚ƒfƒ‹‚ÌŠp“x
 	angles_ = { 0.0f, 0.0f, 0.0f };
 	localAngles_ = { 0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f };
 
-	// å›žè»¢è¡Œåˆ—ã®åˆæˆ(å­, è¦ªã¨æŒ‡å®šã™ã‚‹ã¨è¦ªâ‡’å­ã®é †ã«é©ç”¨ã•ã‚Œã‚‹)
+	// ‰ñ“]s—ñ‚Ì‡¬(Žq, e‚ÆŽw’è‚·‚é‚ÆeËŽq‚Ì‡‚É“K—p‚³‚ê‚é)
 	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
 	MV1SetRotationMatrix(modelId_, mat);
 
-	// ãƒ¢ãƒ‡ãƒ«ã®åº§æ¨™
+	// ƒ‚ƒfƒ‹‚ÌÀ•W
 	pos_ = DEFAULT_POS;
 	MV1SetPosition(modelId_, pos_);
 
-	// ãƒ¢ãƒ‡ãƒ«ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³åˆ¶å¾¡ã®åˆæœŸåŒ–
+	// ƒ‚ƒfƒ‹ƒAƒjƒ[ƒVƒ‡ƒ“§Œä‚Ì‰Šú‰»
 	animationController_ = new AnimationController(modelId_);
+
+	// •Ê‚ÌFBXƒtƒ@ƒCƒ‹‚©‚çƒAƒjƒ[ƒVƒ‡ƒ“ƒtƒ@ƒCƒ‹‚ð“Ç‚Ýž‚Ý
+	animationController_->Add(
+		static_cast<int>(ANIM_TYPE::IDLE), 30.0f,
+		(Application::PATH_MODEL + "Player/Idle.mv1").c_str());
+
+	animationController_->Add(
+		static_cast<int>(ANIM_TYPE::WALK), 30.0f,
+		(Application::PATH_MODEL + "Player/Walk.mv1").c_str());
+
+	// ‰ŠúƒAƒjƒ[ƒVƒ‡ƒ“Ä¶
+	animationController_->Play(static_cast<int>(ANIM_TYPE::IDLE));
 
 }
 
 void Player::Update(void)
 {
 
-	// ç§»å‹•å‡¦ç†
+	// ˆÚ“®ˆ—
 	ProcessMove();
 
-	// å›žè»¢è¡Œåˆ—ã®åˆæˆ(å­, è¦ªã¨æŒ‡å®šã™ã‚‹ã¨è¦ªâ‡’å­ã®é †ã«é©ç”¨ã•ã‚Œã‚‹)
+	// ‰ñ“]s—ñ‚Ì‡¬(Žq, e‚ÆŽw’è‚·‚é‚ÆeËŽq‚Ì‡‚É“K—p‚³‚ê‚é)
 	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
 	MV1SetRotationMatrix(modelId_, mat);
 
-	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã®æ›´æ–°
+	// ƒAƒjƒ[ƒVƒ‡ƒ“‚ÌXV
 	animationController_->Update();
 
 }
 
 void Player::Draw(void)
 {
-	// ãƒ¢ãƒ‡ãƒ«ã®æç”»
+	// ƒ‚ƒfƒ‹‚Ì•`‰æ
 	MV1DrawModel(modelId_);
 }
 
 void Player::Release(void)
 {
 
-	// ãƒ¢ãƒ‡ãƒ«ã®ãƒ¡ãƒ¢ãƒªè§£æ”¾
+	// ƒ‚ƒfƒ‹‚Ìƒƒ‚ƒŠ‰ð•ú
 	MV1DeleteModel(modelId_);
 
-	// ã‚¢ãƒ‹ãƒ¡ãƒ¼ã‚·ãƒ§ãƒ³ã‚³ãƒ³ãƒˆãƒ­ãƒ¼ãƒ©ã®è§£æ”¾
+	// ƒAƒjƒ[ƒVƒ‡ƒ“ƒRƒ“ƒgƒ[ƒ‰‚Ì‰ð•ú
 	animationController_->Release();
 	delete animationController_;
 
@@ -88,7 +100,7 @@ void Player::SetPos(VECTOR pos)
 
 void Player::CollisionStage(VECTOR pos)
 {
-	// è¡çªåˆ¤å®šã«æŒ‡å®šåº§æ¨™ã«æŠ¼ã—æˆ»ã™
+	// Õ“Ë”»’è‚ÉŽw’èÀ•W‚É‰Ÿ‚µ–ß‚·
 	pos_ = pos;
 	jumpPow_ = 0.0f;
 }
@@ -98,37 +110,55 @@ void Player::ProcessMove(void)
 
 	InputManager& ins = InputManager::GetInstance();
 
-	// ç§»å‹•æ–¹å‘ã‚’æ±ºã‚ã‚‹
+	// ˆÚ“®•ûŒü‚ðŒˆ‚ß‚é
 	VECTOR moveDir = AsoUtility::VECTOR_ZERO;
-	if (ins.IsNew(KEY_INPUT_W)) { moveDir = AsoUtility::DIR_F; }
-	if (ins.IsNew(KEY_INPUT_S)) { moveDir = AsoUtility::DIR_B; }
-	if (ins.IsNew(KEY_INPUT_A)) { moveDir = AsoUtility::DIR_L; }
-	if (ins.IsNew(KEY_INPUT_D)) { moveDir = AsoUtility::DIR_R; }
+
+	// ƒQ[ƒ€ƒpƒbƒh‚ÌÚ‘±”‚Åˆ—‚ð•ª‚¯‚é
+	if (GetJoypadNum() == 0)
+	{
+		// ƒL[ƒ{[ƒh
+		if (ins.IsNew(KEY_INPUT_W)) { moveDir = AsoUtility::DIR_F; }
+		if (ins.IsNew(KEY_INPUT_S)) { moveDir = AsoUtility::DIR_B; }
+		if (ins.IsNew(KEY_INPUT_A)) { moveDir = AsoUtility::DIR_L; }
+		if (ins.IsNew(KEY_INPUT_D)) { moveDir = AsoUtility::DIR_R; }
+	}
+	else
+	{
+		// Ú‘±‚³‚ê‚Ä‚¢‚éƒQ[ƒ€ƒpƒbƒh‚P‚Ìî•ñ‚ðŽæ“¾
+		InputManager::JOYPAD_IN_STATE padState =
+			ins.GetJPadInputState(InputManager::JOYPAD_NO::PAD1);
+
+		// ƒAƒiƒƒOƒL[‚Ì“ü—Í’l‚©‚ç•ûŒü‚ðŽæ“¾
+		moveDir = ins.GetDirectionXZAKey(
+			padState.AKeyLX, padState.AKeyLY);
+	}
 
 	if (AsoUtility::EqualsVZero(moveDir))
 	{
-		// ç§»å‹•ã—ãªã„ã¯IDLE
+		// ˆÚ“®‚µ‚È‚¢‚ÍIDLE
+		animationController_->Play(static_cast<int>(ANIM_TYPE::IDLE));
 	}
 	else
 	{
 		
-		// ç§»å‹•é‡ã‚’è¨ˆç®—ã™ã‚‹(æ–¹å‘Ã—ã‚¹ãƒ”ãƒ¼ãƒ‰)
+		// ˆÚ“®—Ê‚ðŒvŽZ‚·‚é(•ûŒü~ƒXƒs[ƒh)
 		VECTOR movePow = VScale(moveDir, SPEED_MOVE);
 		
-		// ç§»å‹•å‡¦ç†(åº§æ¨™ï¼‹ç§»å‹•é‡)
+		// ˆÚ“®ˆ—(À•W{ˆÚ“®—Ê)
 		pos_ = VAdd(pos_, movePow);
 		
-		// ãƒ¢ãƒ‡ãƒ«ã«åº§æ¨™ã‚’è¨­å®šã™ã‚‹
+		// ƒ‚ƒfƒ‹‚ÉÀ•W‚ðÝ’è‚·‚é
 		MV1SetPosition(modelId_, pos_);
 
-		// ãƒ¢ãƒ‡ãƒ«ã‚’ç§»å‹•æ–¹å‘ã«Yè»¸å›žè»¢ã•ã›ã‚‹ãŸã‚ã€
-		// æ–¹å‘ã‹ã‚‰è§’åº¦(ãƒ©ã‚¸ã‚¢ãƒ³)ã«å¤‰æ›ã™ã‚‹
+		// ƒ‚ƒfƒ‹‚ðˆÚ“®•ûŒü‚ÉYŽ²‰ñ“]‚³‚¹‚é‚½‚ßA
+		// •ûŒü‚©‚çŠp“x(ƒ‰ƒWƒAƒ“)‚É•ÏŠ·‚·‚é
 		angles_.y = atan2f(moveDir.x, moveDir.z);
 
-		// ãƒ¢ãƒ‡ãƒ«ã«å›žè»¢ã‚’è¨­å®šã™ã‚‹
+		// ƒ‚ƒfƒ‹‚É‰ñ“]‚ðÝ’è‚·‚é
 		//MV1SetRotationXYZ(modelId_, angles_);
 
-		// ç§»å‹•ã™ã‚‹ã¯WALK
+		// ˆÚ“®‚·‚é‚ÍWALK
+		animationController_->Play(static_cast<int>(ANIM_TYPE::WALK));
 
 	}
 

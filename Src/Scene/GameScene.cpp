@@ -1,5 +1,7 @@
 #include <DxLib.h>
 #include "../Utility/AsoUtility.h"
+#include "../Manager/SceneManager.h"
+#include "../Manager/Camera.h"
 #include "../Object/Grid.h"
 #include "../Object/Enemy/EnemyBase.h"
 #include "../Object/Player.h"
@@ -17,33 +19,37 @@ GameScene::~GameScene(void)
 void GameScene::Init(void)
 {
 
-	// ƒOƒŠƒbƒhü
+	// ã‚°ãƒªãƒƒãƒ‰ç·š
 	grid_ = new Grid();
 	grid_->Init();
 
-	// ƒvƒŒƒCƒ„[
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	player_ = new Player();
 	player_->Init();
 
-	// ƒXƒe[ƒW
+	// ã‚¹ãƒ†ãƒ¼ã‚¸
 	stage_ = new Stage();
 	stage_->Init();
+
+	// ã‚«ãƒ¡ãƒ©ãƒ¢ãƒ¼ãƒ‰ã®å¤‰æ›´
+	SceneManager::GetInstance().GetCamera()
+		->ChangeMode(Camera::MODE::FREE);
 
 }
 
 void GameScene::Update(void)
 {
 
-	// ƒOƒŠƒbƒhü
+	// ã‚°ãƒªãƒƒãƒ‰ç·š
 	grid_->Update();
 
-	// ƒXƒe[ƒW
+	// ã‚¹ãƒ†ãƒ¼ã‚¸
 	stage_->Update();
 
-	// ƒvƒŒƒCƒ„[
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	player_->Update();
 
-	// Õ“Ë”»’è
+	// è¡çªåˆ¤å®š
 	Collision();
 
 }
@@ -51,13 +57,13 @@ void GameScene::Update(void)
 void GameScene::Draw(void)
 {
 
-	// ƒXƒe[ƒW
+	// ã‚¹ãƒ†ãƒ¼ã‚¸
 	stage_->Draw();
 
-	// ƒOƒŠƒbƒhü
+	// ã‚°ãƒªãƒƒãƒ‰ç·š
 	grid_->Draw();
 
-	// ƒvƒŒƒCƒ„[
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	player_->Draw();
 
 }
@@ -65,15 +71,15 @@ void GameScene::Draw(void)
 void GameScene::Release(void)
 {
 
-	// ƒOƒŠƒbƒhü
+	// ã‚°ãƒªãƒƒãƒ‰ç·š
 	grid_->Release();
 	delete grid_;
 
-	// ƒvƒŒƒCƒ„[
+	// ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼
 	player_->Release();
 	delete player_;
 
-	// ƒXƒe[ƒW
+	// ã‚¹ãƒ†ãƒ¼ã‚¸
 	stage_->Release();
 	delete stage_;
 
@@ -82,7 +88,7 @@ void GameScene::Release(void)
 void GameScene::Collision(void)
 {
 
-	// ƒXƒe[ƒW‚ÆƒvƒŒƒCƒ„[‚ÌÕ“Ë
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¡çª
 	CollisionStage();
 
 }
@@ -90,20 +96,20 @@ void GameScene::Collision(void)
 void GameScene::CollisionStage(void)
 {
 
-	// ƒXƒe[ƒWƒuƒƒbƒN‚ÆƒvƒŒƒCƒ„[‚ÌÕ“Ë
+	// ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ–ãƒ­ãƒƒã‚¯ã¨ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã®è¡çª
 	VECTOR playerPos = player_->GetPos();
 
-	// ü•ª‚ÌãÀ•W
+	// ç·šåˆ†ã®ä¸Šåº§æ¨™
 	VECTOR topPos = playerPos;
 	topPos.y = playerPos.y + (Player::COLLISION_LEN * 2.0f);
 	lineTopPos_ = topPos;
 
-	// ü•ª‚Ì‰ºÀ•W
+	// ç·šåˆ†ã®ä¸‹åº§æ¨™
 	VECTOR downPos = playerPos;
 	downPos.y = playerPos.y - Player::COLLISION_LEN;
 	lineDownPos_ = downPos;
 
-	// ü•ª‚ÆƒXƒe[ƒWƒ‚ƒfƒ‹‚ÌÕ“Ë”»’è
+	// ç·šåˆ†ã¨ã‚¹ãƒ†ãƒ¼ã‚¸ãƒ¢ãƒ‡ãƒ«ã®è¡çªåˆ¤å®š
 
 
 }
