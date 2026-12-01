@@ -3,8 +3,9 @@
 #include "../Manager/SceneManager.h"
 #include "../Manager/Camera.h"
 #include "../Object/Grid.h"
-#include "../Object/Enemy/EnemyBase.h"
-#include "../Object/Player.h"
+#include "../Object/Actor/Enemy/EnemyBase.h"
+#include "../Object/Actor/Enemy/EnemyHuman.h"
+#include "../Object/Actor/Player.h"
 #include "../Object/Stage.h"
 #include "GameScene.h"
 
@@ -26,6 +27,10 @@ void GameScene::Init(void)
 	// プレイヤー
 	player_ = new Player();
 	player_->Init();
+
+	// エネミー
+	enemy_ = new EnemyHuman();
+	enemy_->Init();
 
 	// ステージ
 	stage_ = new Stage();
@@ -50,6 +55,9 @@ void GameScene::Update(void)
 	// プレイヤー
 	player_->Update();
 
+	// エネミー
+	enemy_->Update();
+
 	// 衝突判定
 	Collision();
 
@@ -62,10 +70,13 @@ void GameScene::Draw(void)
 	stage_->Draw();
 
 	// グリッド線
-	grid_->Draw();
+	//grid_->Draw();
 
 	// プレイヤー
 	player_->Draw();
+
+	// エネミー
+	enemy_->Draw();
 
 }
 
@@ -79,6 +90,10 @@ void GameScene::Release(void)
 	// プレイヤー
 	player_->Release();
 	delete player_;
+
+	// エネミー
+	enemy_->Release();
+	delete enemy_;
 
 	// ステージ
 	stage_->Release();
@@ -111,6 +126,12 @@ void GameScene::CollisionStage(void)
 	lineDownPos_ = downPos;
 
 	// 線分とステージモデルの衝突判定
-
+	MV1_COLL_RESULT_POLY result =
+		MV1CollCheck_Line(stage_->GetModelId(), -1, topPos, downPos);
+	if (result.HitFlag)
+	{
+		// プレイヤーに衝突座標を渡す
+		player_->CollisionStage(result.HitPosition);
+	}
 
 }

@@ -27,6 +27,9 @@ public:
 	// 地面衝突用線分の長さ
 	static constexpr float COLLISION_LEN = 10.0f;
 
+	// 重力加速度
+	static constexpr float GRAVITY = 0.8f;
+
 	// コンストラクタ
 	Player(void);
 
@@ -79,5 +82,8 @@ private:
 
 	// 移動処理
 	void ProcessMove(void);
+
+	// 重力処理
+	void ProcessGravity(void);
 
 };

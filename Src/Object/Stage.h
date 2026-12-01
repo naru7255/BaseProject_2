@@ -6,6 +6,12 @@ class Stage
 
 public:
 
+	// モデルの大きさ
+	static constexpr VECTOR SCALES = { 100.0f, 100.0f, 100.0f };
+
+	// 初期位置
+	static constexpr VECTOR DEFAULT_POS = { 0.0f, 0.0f, 0.0f };
+
 	// コンストラクタ
 	Stage(void);
 
@@ -23,6 +29,9 @@ public:
 
 	// 解放処理
 	void Release(void);
+
+	// モデルのハンドルID
+	int GetModelId(void) const { return modelId_; }
 
 private:
 

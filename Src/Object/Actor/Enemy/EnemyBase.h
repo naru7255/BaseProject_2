@@ -7,6 +7,14 @@ class EnemyBase
 
 public:
 
+	// アニメーション種別
+	enum class ANIM_TYPE
+	{
+		IDLE,
+		WALK,
+		MAX,
+	};
+
 	// コンストラクタ
 	EnemyBase(void);
 
@@ -38,6 +46,9 @@ protected:
 
 	// 角度
 	VECTOR angles_;
+
+	// ローカル角度
+	VECTOR localAngles_;
 
 	// 座標
 	VECTOR pos_;

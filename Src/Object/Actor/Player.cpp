@@ -1,10 +1,10 @@
-#include "../Application.h"
-#include "../Utility/AsoUtility.h"
-#include "../Utility/MatrixUtility.h"
-#include "../Manager/InputManager.h"
-#include "../Manager/SceneManager.h"
-#include "../Manager/Camera.h"
-#include "./Common/AnimationController.h"
+#include "../../Application.h"
+#include "../../Utility/AsoUtility.h"
+#include "../../Utility/MatrixUtility.h"
+#include "../../Manager/InputManager.h"
+#include "../../Manager/SceneManager.h"
+#include "../../Manager/Camera.h"
+#include "../Common/AnimationController.h"
 #include "Player.h"
 
 Player::Player(void)
@@ -38,6 +38,9 @@ void Player::Init(void)
 	pos_ = DEFAULT_POS;
 	MV1SetPosition(modelId_, pos_);
 
+	// ジャンプ力の初期化
+	jumpPow_ = 0.0f;
+
 	// モデルアニメーション制御の初期化
 	animationController_ = new AnimationController(modelId_);
 
@@ -60,6 +63,9 @@ void Player::Update(void)
 
 	// 移動処理
 	ProcessMove();
+
+	// 重力処理
+	ProcessGravity();
 
 	// 回転行列の合成(子, 親と指定すると親⇒子の順に適用される)
 	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
@@ -175,4 +181,16 @@ void Player::ProcessMove(void)
 
 	}
 
+}
+
+void Player::ProcessGravity(void)
+{
+	// 速度に重力を蓄積
+	jumpPow_ -= GRAVITY;
+
+	// 速度をY座標へ加算
+	pos_.y += jumpPow_;
+
+	// モデルに座標を設定する
+	MV1SetPosition(modelId_, pos_);
 }

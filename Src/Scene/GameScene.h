@@ -2,6 +2,7 @@
 #include "SceneBase.h"
 class Grid;
 class Player;
+class EnemyBase;
 class Stage;
 
 class GameScene : public SceneBase
@@ -34,6 +35,9 @@ private:
 
 	// プレイヤー
 	Player* player_;
+
+	// エネミー
+	EnemyBase* enemy_;
 
 	// ステージ
 	Stage* stage_;

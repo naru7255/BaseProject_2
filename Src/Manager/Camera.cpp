@@ -1,6 +1,6 @@
 #include "../Utility/AsoUtility.h"
 #include "../Manager/InputManager.h"
-#include "../Object/Player.h"
+#include "../Object/Actor/Player.h"
 #include "Camera.h"
 
 Camera::Camera(void)
@@ -148,7 +148,9 @@ void Camera::UpdateFree(void)
 		VECTOR moveDir = VTransform(dir, matRot);
 
 		// 方向×スピードで移動量を作って、座標に足して移動
-		pos_ = VAdd(pos_, VScale(moveDir, SPEED_MOVE));
+		pos_ = VAdd(pos_, VScale(moveDir, SPEED_MOVE)); 
+
+		      
 	}
 }
 
