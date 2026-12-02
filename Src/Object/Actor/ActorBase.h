@@ -16,6 +16,7 @@ public:
 	virtual void Release(void);
 
 	const VECTOR& GetPos(void) const;
+	void SetPos(const VECTOR& pos);
 
 protected:
 

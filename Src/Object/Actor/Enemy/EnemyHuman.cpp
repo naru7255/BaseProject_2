@@ -1,5 +1,6 @@
 #include "../../../Application.h"
 #include "../../../Utility/AsoUtility.h"
+#include "../../Common/AnimationController.h"
 #include "EnemyHuman.h"
 
 EnemyHuman::EnemyHuman(void)
@@ -10,16 +11,33 @@ EnemyHuman::~EnemyHuman(void)
 {
 }
 
-void EnemyHuman::Load(void)
+void EnemyHuman::InitLoad(void)
 {
 	modelId_ = MV1LoadModel(
-		(Application::PATH_MODEL + "Player/Player.mv1").c_str());
+		(Application::PATH_MODEL + "Enemy/Boss_FrostLich.mv1").c_str());
 }
 
-void EnemyHuman::SetParam(void)
+void EnemyHuman::InitTransform(void)
 {
 	scales_ = { 1.0f, 1.0f, 1.0f };
 	angles_ = { 0.0f, 0.0f, 0.0f };
 	localAngles_ = { 0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f };
 	pos_ = { 0.0f, 0.0f, 500.0f };
+}
+
+void EnemyHuman::InitAnimation(void)
+{
+	animationController_ = new AnimationController(modelId_);
+
+	// モデル内のアニメーションを読み込み（Boss_FrostLich.mv1: 3=IDLE, 6=WALK）
+	animationController_->AddInFbx(
+		static_cast<int>(ANIM_TYPE::IDLE), 30.0f, 3);
+	animationController_->AddInFbx(
+		static_cast<int>(ANIM_TYPE::WALK), 30.0f, 6);
+
+	animationController_->Play(static_cast<int>(ANIM_TYPE::IDLE));
+}
+
+void EnemyHuman::InitPost(void)
+{
 }

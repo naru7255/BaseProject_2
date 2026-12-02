@@ -36,6 +36,8 @@ void ActorBase::Release(void)
 
 const VECTOR& ActorBase::GetPos(void) const { return pos_; }
 
+void ActorBase::SetPos(const VECTOR& pos) { pos_ = pos; }
+
 void ActorBase::InitTransformPost(void)
 {
 	MV1SetScale(modelId_, scales_);

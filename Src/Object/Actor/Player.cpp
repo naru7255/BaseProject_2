@@ -15,99 +15,68 @@ Player::~Player(void)
 {
 }
 
-void Player::Init(void)
-{
-
-	// モデルのロード
-	modelId_ = MV1LoadModel(
-		(Application::PATH_MODEL + "Player/Player.mv1").c_str());
-
-	// モデルの大きさ
-	scales_ = SCALES;
-	MV1SetScale(modelId_, scales_);
-
-	// モデルの角度
-	angles_ = { 0.0f, 0.0f, 0.0f };
-	localAngles_ = { 0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f };
-
-	// 回転行列の合成(子, 親と指定すると親⇒子の順に適用される)
-	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
-	MV1SetRotationMatrix(modelId_, mat);
-
-	// モデルの座標
-	pos_ = DEFAULT_POS;
-	MV1SetPosition(modelId_, pos_);
-
-	// ジャンプ力の初期化
-	jumpPow_ = 0.0f;
-
-	// モデルアニメーション制御の初期化
-	animationController_ = new AnimationController(modelId_);
-
-	// 別のFBXファイルからアニメーションファイルを読み込み
-	animationController_->Add(
-		static_cast<int>(ANIM_TYPE::IDLE), 30.0f,
-		(Application::PATH_MODEL + "Player/Idle.mv1").c_str());
-
-	animationController_->Add(
-		static_cast<int>(ANIM_TYPE::WALK), 30.0f,
-		(Application::PATH_MODEL + "Player/Walk.mv1").c_str());
-
-	// 初期アニメーション再生
-	animationController_->Play(static_cast<int>(ANIM_TYPE::IDLE));
-
-}
-
 void Player::Update(void)
 {
-
 	// 移動処理
 	ProcessMove();
 
 	// 重力処理
 	ProcessGravity();
 
-	// 回転行列の合成(子, 親と指定すると親⇒子の順に適用される)
-	MATRIX mat = MatrixUtility::Multiplication(localAngles_, angles_);
-	MV1SetRotationMatrix(modelId_, mat);
-
-	// アニメーションの更新
-	animationController_->Update();
-
+	// 行列更新とアニメ更新は基底クラスに任せる
+	ActorBase::Update();
 }
 
 void Player::Draw(void)
 {
-	// モデルの描画
-	MV1DrawModel(modelId_);
+	ActorBase::Draw();
 }
 
 void Player::Release(void)
 {
-
-	// モデルのメモリ解放
-	MV1DeleteModel(modelId_);
-
-	// アニメーションコントローラの解放
-	animationController_->Release();
-	delete animationController_;
-
-}
-
-VECTOR Player::GetPos(void)
-{
-	return pos_;
-}
-
-void Player::SetPos(VECTOR pos)
-{
-	pos_ = pos;
+	ActorBase::Release();
 }
 
 void Player::CollisionStage(VECTOR pos)
 {
 	// 衝突判定に指定座標に押し戻す
 	pos_ = pos;
+	jumpPow_ = 0.0f;
+}
+
+void Player::InitLoad(void)
+{
+	// モデルのロード
+	modelId_ = MV1LoadModel(
+		(Application::PATH_MODEL + "Player/Player.mv1").c_str());
+}
+
+void Player::InitTransform(void)
+{
+	scales_ = SCALES;
+	angles_ = { 0.0f, 0.0f, 0.0f };
+	localAngles_ = { 0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f };
+	pos_ = DEFAULT_POS;
+}
+
+void Player::InitAnimation(void)
+{
+	// モデルアニメーション制御の初期化
+	animationController_ = new AnimationController(modelId_);
+
+	// モデル内のアニメーションを読み込み（BlackKnight.mv1: 3=IDLE, 14=WALK）
+	animationController_->AddInFbx(
+		static_cast<int>(ANIM_TYPE::IDLE), 30.0f, 3);
+	animationController_->AddInFbx(
+		static_cast<int>(ANIM_TYPE::WALK), 30.0f, 14);
+
+	// 初期アニメーション再生
+	animationController_->Play(static_cast<int>(ANIM_TYPE::IDLE));
+}
+
+void Player::InitPost(void)
+{
+	// ジャンプ力の初期化
 	jumpPow_ = 0.0f;
 }
 
