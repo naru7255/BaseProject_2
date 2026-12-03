@@ -1,5 +1,6 @@
 #pragma once
 #include "EnemyBase.h"
+class Player;
 
 class EnemyHuman : public EnemyBase
 {
@@ -14,7 +15,7 @@ public:
 		MAX,
 	};
 
-	EnemyHuman(void);
+	EnemyHuman(const Player* player);
 	~EnemyHuman(void);
 
 protected:

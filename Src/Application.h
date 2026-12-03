@@ -10,6 +10,9 @@ public:
 	static constexpr int SCREEN_SIZE_X = 1280;
 	static constexpr int SCREEN_SIZE_Y = 720;
 
+	// 目標FPS
+	static constexpr float TARGET_FPS = 60.0f;
+
 	// データパス関連
 	//-------------------------------------------
 	static const std::string PATH_DATA;

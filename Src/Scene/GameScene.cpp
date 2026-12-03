@@ -29,7 +29,7 @@ void GameScene::Init(void)
 	player_->Init();
 
 	// エネミー
-	enemy_ = new EnemyHuman();
+	enemy_ = new EnemyHuman(player_);
 	enemy_->Init();
 
 	// ステージ

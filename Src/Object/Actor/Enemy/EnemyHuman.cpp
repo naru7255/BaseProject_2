@@ -3,7 +3,8 @@
 #include "../../Common/AnimationController.h"
 #include "EnemyHuman.h"
 
-EnemyHuman::EnemyHuman(void)
+EnemyHuman::EnemyHuman(const Player* player)
+	: EnemyBase(player)
 {
 }
 
@@ -20,7 +21,7 @@ void EnemyHuman::InitLoad(void)
 void EnemyHuman::InitTransform(void)
 {
 	scales_ = { 1.0f, 1.0f, 1.0f };
-	angles_ = { 0.0f, 0.0f, 0.0f };
+	angles_ = { 0.0f, AsoUtility::Deg2RadF(45.0f), 0.0f };
 	localAngles_ = { 0.0f, AsoUtility::Deg2RadF(180.0f), 0.0f };
 	pos_ = { 0.0f, 0.0f, 500.0f };
 }
@@ -40,4 +41,9 @@ void EnemyHuman::InitAnimation(void)
 
 void EnemyHuman::InitPost(void)
 {
+	viewRange_ = 600.0f;
+	viewAngle_ = AsoUtility::Deg2RadF(30.0f);
+	hearRange_ = 400.0f;
+
+	EnemyBase::InitPost();
 }

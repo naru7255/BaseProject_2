@@ -34,6 +34,9 @@ void Application::Init(void)
 	SetGraphMode(SCREEN_SIZE_X, SCREEN_SIZE_Y, 32);
 	ChangeWindowMode(true);
 
+	// 垂直同期を無効化し、自前で60FPSに制御する
+	SetWaitVSyncFlag(FALSE);
+
 	// DxLibの初期化
 	SetUseDirect3DVersion(DX_DIRECT3D_11);
 	isInitFail_ = false;
@@ -68,6 +71,9 @@ void Application::Run(void)
 	InputManager& inputManager = InputManager::GetInstance();
 	SceneManager& sceneManager = SceneManager::GetInstance();
 
+	const LONGLONG frameTimeUs = static_cast<LONGLONG>(1000000.0 / TARGET_FPS);
+	LONGLONG nextFrameTime = GetNowHiPerformanceCount() + frameTimeUs;
+
 	// ゲームループ
 	while (ProcessMessage() == 0 && CheckHitKey(KEY_INPUT_ESCAPE) == 0)
 	{
@@ -78,6 +84,25 @@ void Application::Run(void)
 		sceneManager.Draw();
 
 		ScreenFlip();
+
+		// 60FPS固定待機
+		LONGLONG now = GetNowHiPerformanceCount();
+		LONGLONG remainUs = nextFrameTime - now;
+		if (remainUs > 2000)
+		{
+			WaitTimer(static_cast<int>((remainUs - 1000) / 1000));
+		}
+		while (GetNowHiPerformanceCount() < nextFrameTime) {}
+
+		now = GetNowHiPerformanceCount();
+		if (now - nextFrameTime > frameTimeUs)
+		{
+			nextFrameTime = now + frameTimeUs;
+		}
+		else
+		{
+			nextFrameTime += frameTimeUs;
+		}
 
 	}
 
