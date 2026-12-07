@@ -1,5 +1,6 @@
 #pragma once
 #include "ActorBase.h"
+class Wisp;
 
 class Player : public ActorBase
 {
@@ -100,6 +101,9 @@ protected:
 	void InitPost(void) override;
 
 private:
+
+	// 追従ウィスプ
+	Wisp* wisp_;
 
 	// ジャンプ力
 	float jumpPow_;

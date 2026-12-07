@@ -17,6 +17,7 @@ public:
 
 	const VECTOR& GetPos(void) const;
 	void SetPos(const VECTOR& pos);
+	const VECTOR& GetAngles(void) const;
 
 protected:
 

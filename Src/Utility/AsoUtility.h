@@ -30,7 +30,7 @@ public:
 	static constexpr VECTOR DIR_D = { 0.0f, -1.0f, 0.0f };
 
 	static constexpr float kEpsilonNormalSqrt = 1e-15F;
-
+	
 	// ŽlŽÌŒÜ“ü
 	static int Round(float v);
 
