@@ -5,11 +5,9 @@
 #include "../../Manager/SceneManager.h"
 #include "../../Manager/Camera.h"
 #include "../Common/AnimationController.h"
-#include "../Wisp.h"
 #include "Player.h"
 
 Player::Player(void)
-	: wisp_(nullptr)
 {
 }
 
@@ -27,32 +25,15 @@ void Player::Update(void)
 
 	// 行列更新とアニメ更新は基底クラスに任せる
 	ActorBase::Update();
-
-	if (wisp_ != nullptr)
-	{
-		wisp_->Update();
-	}
 }
 
 void Player::Draw(void)
 {
 	ActorBase::Draw();
-
-	if (wisp_ != nullptr)
-	{
-		wisp_->Draw();
-	}
 }
 
 void Player::Release(void)
 {
-	if (wisp_ != nullptr)
-	{
-		wisp_->Release();
-		delete wisp_;
-		wisp_ = nullptr;
-	}
-
 	ActorBase::Release();
 }
 
@@ -97,10 +78,6 @@ void Player::InitPost(void)
 {
 	// ジャンプ力の初期化
 	jumpPow_ = 0.0f;
-
-	// ウィスプ初期化
-	wisp_ = new Wisp(this);
-	wisp_->Init();
 }
 
 void Player::ProcessMove(void)

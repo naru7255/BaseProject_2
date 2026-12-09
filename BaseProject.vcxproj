@@ -37,7 +37,6 @@
     <ClCompile Include="Src\Scene\SceneBase.cpp" />
     <ClCompile Include="Src\Utility\AsoUtility.cpp" />
     <ClCompile Include="Src\Object\Stage.cpp" />
-    <ClCompile Include="Src\Object\Wisp.cpp" />
     <ClCompile Include="Src\Utility\MatrixUtility.cpp" />
   </ItemGroup>
   <ItemGroup>
@@ -59,7 +58,6 @@
     <ClInclude Include="Src\Scene\SceneBase.h" />
     <ClInclude Include="Src\Utility\AsoUtility.h" />
     <ClInclude Include="Src\Object\Stage.h" />
-    <ClInclude Include="Src\Object\Wisp.h" />
     <ClInclude Include="Src\Utility\MatrixUtility.h" />
   </ItemGroup>
   <PropertyGroup Label="Globals">
