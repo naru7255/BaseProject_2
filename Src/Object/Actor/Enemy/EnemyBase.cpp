@@ -74,12 +74,14 @@ void EnemyBase::Search(void)
 	}
 
 	// 視覚判定（2段階：①距離2乗 → ②内積から角度）
+	// 【ヒント】sqrtfを避けるため「距離の2乗 <= 範囲の2乗」で比較
 	if (distSq <= viewRange_ * viewRange_)
 	{
 		if (distSq > 0.0f)
 		{
 			VECTOR dirFront = VTransform(AsoUtility::DIR_F, MGetRotY(angles_.y));
 			VECTOR toPlayer = VNorm({ dx, 0.0f, dz });
+			// 【ヒント】単位ベクトル同士の内積(VDot)からacosfで最短角度(0～π)を求める
 			float dot = VDot(dirFront, toPlayer);
 			if (dot > 1.0f) { dot = 1.0f; }
 			if (dot < -1.0f) { dot = -1.0f; }
@@ -129,7 +131,7 @@ void EnemyBase::DrawView(void)
 	VECTOR pos3 = VAdd(pos_, VScale(dirRight, viewRange_));
 	pos3.y = VIEW_Y;
 
-	// 塗有3D三角形 2枚（上から見て時計回り）
+	// 塗有3D三角形 2枚（上から見て時計回り：左 6時→10時→12時 / 右 6時→12時→2時）
 	DrawTriangle3D(pos0, pos2, pos1, 0xF6AA00, TRUE);
 	DrawTriangle3D(pos0, pos1, pos3, 0xF6AA00, TRUE);
 

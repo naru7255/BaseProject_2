@@ -41,8 +41,11 @@ void EnemyHuman::InitAnimation(void)
 
 void EnemyHuman::InitPost(void)
 {
+	// 視覚範囲
 	viewRange_ = 600.0f;
+	// 視野角30度（ラジアンに変換）
 	viewAngle_ = AsoUtility::Deg2RadF(30.0f);
+	// 聴覚範囲
 	hearRange_ = 400.0f;
 
 	EnemyBase::InitPost();
